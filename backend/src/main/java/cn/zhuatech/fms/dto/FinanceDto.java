@@ -39,10 +39,19 @@ public static PayableView from(Payable x){return new PayableView(x.getId(),x.get
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
-    public record ExpenseView(Long id,String claimNo,String claimant,String department,String category,String purpose,BigDecimal amount,LocalDate expenseDate,String status){/**
+    public record ExpenseView(Long id,String claimNo,String claimant,String department,String category,String purpose,BigDecimal amount,LocalDate expenseDate,String status,
+        String reviewedBy,java.time.LocalDateTime reviewedAt,String decisionNote,String budgetRef,BigDecimal reservedAfter,boolean reviewable){/**
                                                                                                                                                                               * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
                                                                                                                                                                               */
-public static ExpenseView from(ExpenseClaim x){return new ExpenseView(x.getId(),x.getClaimNo(),x.getClaimant(),x.getDepartment(),x.getCategory(),x.getPurpose(),x.getAmount(),x.getExpenseDate(),x.getStatus());}}
+public static ExpenseView from(ExpenseClaim x){return new ExpenseView(x.getId(),x.getClaimNo(),x.getClaimant(),x.getDepartment(),x.getCategory(),x.getPurpose(),x.getAmount(),x.getExpenseDate(),x.getStatus(),
+        x.getReviewedBy(),x.getReviewedAt(),x.getDecisionNote(),x.getBudgetRef(),x.getReservedAfter(),false);}
+        /** 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+        public static ExpenseView forActor(ExpenseClaim row,UserAccount user){
+            return new ExpenseView(row.getId(),row.getClaimNo(),row.getClaimant(),row.getDepartment(),
+                row.getCategory(),row.getPurpose(),row.getAmount(),row.getExpenseDate(),row.getStatus(),row.getReviewedBy(),
+                row.getReviewedAt(),row.getDecisionNote(),row.getBudgetRef(),row.getReservedAfter(),
+                "待审批".equals(row.getStatus())&&user.isEnabled()&&user.getRole()!=UserAccount.Role.EMPLOYEE
+                &&row.getSubmittedBy()!=null&&!user.getUsername().equals(row.getSubmittedBy()));}}
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
@@ -57,13 +66,17 @@ public static BudgetView from(Budget x){return new BudgetView(x.getId(),x.getBud
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
-    public record CreateReceivableRequest(@NotBlank String receivableNo,@NotBlank @Size(max=100) String customerName,@NotBlank String sourceDocument,@NotNull @Positive BigDecimal amount,@NotNull @FutureOrPresent LocalDate dueDate,@NotBlank String owner){}
+    public record CreateReceivableRequest(@NotBlank @Size(max=32) String receivableNo,@NotBlank @Size(max=100) String customerName,@NotBlank @Size(max=100) String sourceDocument,@NotNull @Positive @Digits(integer=14,fraction=2) BigDecimal amount,@NotNull @FutureOrPresent LocalDate dueDate,@NotBlank @Size(max=40) String owner){}
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
-    public record RecordReceiptRequest(@NotNull @Positive BigDecimal amount){}
+    public record RecordReceiptRequest(@NotNull @Positive @Digits(integer=14,fraction=2) BigDecimal amount){}
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
-    public record SubmitExpenseRequest(@NotBlank String claimant,@NotBlank String department,@NotBlank String category,@NotBlank @Size(max=160) String purpose,@NotNull @Positive BigDecimal amount,@NotNull @PastOrPresent LocalDate expenseDate){}
+    public record SubmitExpenseRequest(@NotBlank String claimant,@NotBlank @Size(max=40) String department,@NotBlank @Size(max=40) String category,@NotBlank @Size(max=160) String purpose,@NotNull @Positive @Digits(integer=12,fraction=2) BigDecimal amount,@NotNull @PastOrPresent LocalDate expenseDate,@Pattern(regexp="[a-z0-9]{24,48}") String requestKey){}
+
+    /** 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    public record DecisionRequest(@NotBlank @Pattern(regexp="APPROVE|RETURN") String action,
+            @Positive Long budgetId, @NotBlank @Size(max=160) String note) {}
 }

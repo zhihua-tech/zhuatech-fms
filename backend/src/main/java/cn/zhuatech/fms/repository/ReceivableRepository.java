@@ -10,4 +10,9 @@ public interface ReceivableRepository extends JpaRepository<Receivable,Long>{/**
 Optional<Receivable> findByReceivableNo(String no);/**
                                                                                                                                  * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
                                                                                                                                  */
-List<Receivable> findAllByOrderByDueDateAsc();}
+List<Receivable> findAllByOrderByDueDateAsc();
+    /** 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @org.springframework.data.jpa.repository.Query("select r from Receivable r where r.id=:id")
+    Optional<Receivable> lockForReceipt(@org.springframework.data.repository.query.Param("id") Long id);
+}

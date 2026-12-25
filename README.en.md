@@ -1,5 +1,13 @@
 [简体中文](README.md) | **English**
 
+## Reconcile receipts and reserve expense budgets
+
+Back up the database and migrate through V4__expense_decision.sql with Flyway. Upgrade API and UI together. Sign in again after upgrading. Replace sample logins and default secrets before non-demo use.
+
+Under Settlement, allocate one CNY receipt to 1–50 open items belonging to the same customer. Enter a unique bank reference per account, value date and exact split. Retry the identical request after checking the ledger, never change the trace to force a retry. If a balance changed, reselect after refresh. A different administrator can reverse the entire entry with a reason. Search by invoice or trace; CSV covers the current page. Historical totals are preserved, not rebuilt. The older PATCH endpoint only records an AR adjustment; do not post the same collection through both paths.
+
+Staff can submit and track their own claims. A different finance manager or administrator approves against matching department, year and available budget, or returns with a reason. Approval reserves funds but never transfers cash. Legacy claims with no verified submitter are read-only to finance. For allocation, retry, reversal and decision contracts see ReceiptJournalTests. No bank connection or general-ledger integration is implied.
+
 ## FMS · Period-to-period exception review
 
 **Shared workstations:** Select **结束本次核算** to clear inputs, baseline, results and credentials from this tab. This does not log out of the main application. Access denial also clears the workspace. Remove any downloaded files separately.

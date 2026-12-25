@@ -57,4 +57,12 @@ public String getStatus(){return status;}
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
     public void recordReceipt(BigDecimal value){this.receivedAmount=this.receivedAmount.add(value);this.status=this.receivedAmount.compareTo(this.amount)>=0?"已结清":"部分收款";}
+
+    /** 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    public void undoReceipt(BigDecimal value,LocalDate today){
+        if(value.signum()<=0||receivedAmount.compareTo(value)<0)
+            throw new IllegalArgumentException("可冲销金额不足");
+        receivedAmount=receivedAmount.subtract(value);
+        status=receivedAmount.signum()>0?"部分收款":dueDate.isBefore(today)?"已逾期":"待收款";
+    }
 }

@@ -7,4 +7,10 @@ import cn.zhuatech.fms.model.ExpenseClaim;import org.springframework.data.jpa.re
 public interface ExpenseClaimRepository extends JpaRepository<ExpenseClaim,Long>{/**
                                                                                   * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
                                                                                   */
-List<ExpenseClaim> findAllByOrderByExpenseDateDesc();}
+List<ExpenseClaim> findAllByOrderByExpenseDateDesc();
+    /** 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    List<ExpenseClaim> findBySubmittedByOrderByExpenseDateDescIdDesc(String login);
+
+    /** 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    java.util.Optional<ExpenseClaim> findBySubmittedByAndRequestKey(String username,String requestKey);
+}

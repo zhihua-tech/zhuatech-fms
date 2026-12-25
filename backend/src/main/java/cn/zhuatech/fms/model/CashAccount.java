@@ -52,4 +52,14 @@ public String getCurrency(){return currency;} /**
                                                                                                                                                                                                                                                                                                                                                                                * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
                                                                                                                                                                                                                                                                                                                                                                                */
 public String getStatus(){return status;}
+
+    /** 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    public void applyDeposit(BigDecimal delta){
+        BigDecimal total=balance.add(delta);
+        BigDecimal spendable=availableBalance.add(delta);
+        if(spendable.signum()<0 || spendable.compareTo(total)>0 || total.precision()-total.scale()>14)
+            throw new IllegalArgumentException("可用余额不足或余额超限");
+        balance=total;
+        availableBalance=spendable;
+    }
 }

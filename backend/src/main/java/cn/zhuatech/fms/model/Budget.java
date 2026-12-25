@@ -52,4 +52,14 @@ public BigDecimal getActualAmount(){return actualAmount;} /**
                                                                                                                                                                                                                                                                                                                                                                                           * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
                                                                                                                                                                                                                                                                                                                                                                                           */
 public String getStatus(){return status;}
+
+    /** 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    public void reserve(BigDecimal addition){
+        if(!("执行中".equals(status)||"预警".equals(status)))
+            throw new IllegalArgumentException("当前预算不支持占用");
+        var next=occupiedAmount.add(addition);
+        if(addition.signum()<=0 || next.add(actualAmount).compareTo(annualAmount)>0)
+            throw new IllegalArgumentException("该预算可用额度不足");
+        occupiedAmount=next;
+    }
 }

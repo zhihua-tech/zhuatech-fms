@@ -1,0 +1,70 @@
+/* Copyright 2026 上海如静知华信息科技有限公司 · https://www.zhuatech.cn/ */
+.journal{--navy:#11223c;--tone:#0965df;min-height:100dvh;font:14px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1d2e45;background:#f2f5f9}
+.journal header,.journal .j-tools,.journal nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.journal header{padding:10px 22px;background:var(--navy);color:white}
+.journal header b{font-size:17px;padding-right:18px;border-right:1px solid #6b7c96}
+.journal header small{margin-left:auto;color:#cee1fc;font-size:13px}
+.journal main{max-width:1800px;margin:0 auto;padding:20px 24px 45px}
+.journal h1,.journal h2,.journal h3{font-size:19px;margin:0 auto 0 0;font-weight:600;color:#142742}
+.journal h3{font-size:15px;margin:20px 0 12px}
+.journal p{font-size:14px;overflow-wrap:anywhere;margin:12px 0}
+.journal p[role]{border-left:3px solid currentColor;padding:9px 14px;background:#fff}
+.journal p[role=alert],.journal .danger{color:#b63c29}
+.journal p[role=status]{color:#097359}
+.journal :is(input:not([type=checkbox]),button,select){font:inherit;font-size:14px;color:#243650;border:1px solid #bbc7d4;background:#fff;border-radius:2px;padding:4px 12px;min-height:32px;max-width:100%;line-height:1.5}
+.journal :is(input,button,select):focus-visible{outline:2px solid #287ded;outline-offset:2px}
+.journal input[type=checkbox]{accent-color:#0965df;height:15px;width:15px;vertical-align:middle;cursor:pointer}
+.journal button:hover:not(:disabled){border-color:var(--tone);color:var(--tone)}
+.journal :disabled{opacity:.55;cursor:not-allowed}
+.journal button.j-primary,.journal button.j-primary:hover:not(:disabled){background:var(--tone);border-color:var(--tone);color:white}
+.journal button.j-danger{border-color:#b63c29;color:#b63c29}
+.journal .j-banks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,276px),1fr));gap:12px;margin:18px 0}
+.journal .j-banks button{padding:15px 18px;text-align:left;border-color:#e3e7ec;line-height:1.7;font-size:13px;color:#576981}
+.journal .j-banks button strong{font-size:15px;color:#142842}
+.journal .j-banks button b{display:block;font-size:23px;line-height:1.7;color:#172b44;font-weight:500}
+.journal nav{background:white;border-bottom:1px solid #dde3ec;gap:0;overflow:auto;flex-wrap:nowrap}
+.journal nav button,.journal nav a{border:0;border-bottom:2px solid transparent;padding:12px 18px;color:#263b54;white-space:nowrap;font-size:14px;cursor:pointer}
+.journal nav button.active{border-color:var(--tone);color:var(--tone);font-weight:600}
+.journal nav a:hover{color:var(--tone)}
+.journal .j-list{background:white;padding:17px 18px}
+.journal input[type=search]{width:310px}
+.journal .j-table{overflow:auto;max-height:58vh;margin:16px 0}
+.journal table{border-spacing:0;border-collapse:separate;width:100%;font-variant-numeric:tabular-nums;table-layout:auto}
+.journal :is(td,th){font-size:14px;border:none;border-bottom:1px solid #e3e8f1;white-space:nowrap;text-align:left;padding:12px 13px;color:#1b2e49}
+.journal th{font-weight:500;position:sticky;top:0;background:#f2f5fa;z-index:1}
+.journal tr:hover td{background:#eff6ff}
+.journal .num{text-align:right}
+.journal .j-foot{justify-content:flex-end}
+.journal .j-selection{padding:12px 14px;margin-top:12px;background:#eef5ff;border-left:2px solid #196fe2}
+.journal .j-link{color:#0a64da;border:0;padding:0;min-height:0;background:transparent}
+.journal .j-panel{position:fixed;margin:auto;inset:0;border:none;padding:0 24px 22px;width:min(800px,97%);max-height:92dvh;color:inherit;line-height:1.6;overflow:auto}
+.journal .j-panel::backdrop{background:rgb(22 34 58 / 40%)}
+.j-panel>.j-tools:first-child{position:sticky;top:0;background:white;z-index:3;border-bottom:1px solid #e1e6ed;padding:16px 0;margin-bottom:16px}
+.journal .j-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;border:0;padding:0;min-width:0}
+.j-inputs label{display:grid;gap:5px}
+.journal .j-proof{display:grid;grid-template-columns:1fr auto;gap:7px;padding:12px;background:#f6f8fb;font-variant-numeric:tabular-nums}
+.j-proof dd{text-align:right;margin:0}
+.journal .j-panel .j-table{max-height:32vh}
+@media(max-width:720px){
+ .journal main,.journal header,.journal .j-list{padding:10px}
+ .journal header span{display:none}
+ .journal .j-panel{padding:0 12px 16px}
+ .journal .j-inputs{grid-template-columns:minmax(0,1fr)}
+ .journal .j-banks{display:flex;overflow:auto}
+ .journal .j-banks button{min-width:250px}
+ .journal .j-table{max-height:64vh}
+ .journal .j-tools{gap:8px}
+ .journal nav button,.journal nav a{padding:10px}
+}
+
+.journal.j-console{min-height:auto;background:transparent}
+.journal.j-console .j-banks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.journal.j-console a{color:var(--tone)}
+
+.journal article a,.journal main a{color:#0a5fcd}
+.journal header>small{margin-left:auto}
+.journal section.j-list h2{font-size:17px;margin:28px 0 15px}
+.journal .j-panel p{white-space:pre-wrap;overflow-wrap:anywhere}
+.journal .j-inputs label{min-width:0}
+.journal .j-inputs label>*{min-width:0}
+.journal .j-table tbody tr td:nth-child(1) button{min-height:30px}

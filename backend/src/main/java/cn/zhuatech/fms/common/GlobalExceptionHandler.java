@@ -13,4 +13,10 @@ import org.springframework.http.ResponseEntity;import org.springframework.web.bi
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
     @ExceptionHandler(MethodArgumentNotValidException.class) ResponseEntity<ApiResponse<Void>> validation(MethodArgumentNotValidException e){var error=e.getBindingResult().getFieldError();return ResponseEntity.badRequest().body(ApiResponse.fail(error==null?"请求参数不正确":error.getDefaultMessage()));}
+
+    /** 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    @ExceptionHandler(PostingConflict.class)
+    ResponseEntity<ApiResponse<Void>> conflict(PostingConflict e){
+        return ResponseEntity.status(409).body(ApiResponse.fail(e.getMessage()));
+    }
 }
